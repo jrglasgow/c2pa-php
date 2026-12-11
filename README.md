@@ -63,13 +63,17 @@ ddev exec -- php8.5 -d extension=/var/www/html/c2pa-php/target/release/libc2pa.s
 `ddev-build.sh` installs rustup / `php8.5-dev` if missing after a container recreate.
 Use `-j 1` (script default) to avoid OOM on ~6 GiB ddev RAM.
 
-## Smoke scripts
+## Smoke / parity scripts
 
 | Script | Purpose |
 | --- | --- |
 | `scripts/load-check.php` | versions + local sign/read |
 | `scripts/base-sign-smoke.php` | base `\C2PA\Signer::sign` |
 | `scripts/override-smoke.php` | PHP subclass override is invoked + parent::generateSignature path |
+| `scripts/parity-cli-vs-extension.php` | Semantic CLI vs extension parity (not byte-identical); needs `-d extension=…` |
+| `scripts/parity-cli-fallback.php` | Factory returns CLI Signer when extension **unloaded** |
+
+Packaging / gov CLI-only notes: Project doc `docs/c2pa-packaging.md`. Live KMS: `docs/c2pa-kms-live-smoke.md`.
 
 ## CLI fallback
 
