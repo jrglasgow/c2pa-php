@@ -464,7 +464,7 @@ dependencies = [
 
 [[package]]
 name = "c2pa-php"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "c2pa",
  "ext-php-rs",

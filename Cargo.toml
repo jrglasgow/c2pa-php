@@ -1,6 +1,6 @@
 [package]
 name = "c2pa-php"
-version = "0.2.0"
+version = "0.3.0"
 authors = ["James Glasgow <james@jrglasgow.com>"]
 edition = "2021"
 description = "PHP extension bindings for the C2PA Rust SDK (package c2pa / namespace \\C2PA\\)"
