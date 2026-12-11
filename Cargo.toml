@@ -1,19 +1,26 @@
 [package]
 name = "c2pa-php"
-version = "0.1.0"
+version = "0.2.0"
 authors = ["James Glasgow <james@jrglasgow.com>"]
-edition = "2018"
-
-# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+edition = "2021"
+description = "PHP extension bindings for the C2PA Rust SDK (package c2pa / namespace \\C2PA\\)"
+license = "MIT OR Apache-2.0"
+rust-version = "1.96"
 
 [lib]
+# Produces c2pa.so / c2pa.dylib for `extension=c2pa`.
+# The crates.io SDK is pulled in as c2pa_sdk to avoid a name clash.
+name = "c2pa"
 crate-type = ["cdylib"]
 
 [dependencies]
-ext-php-rs = "*"
-c2pa = { version = "^0.28.0", features = ["file_io", "add_thumbnails", "fetch_remote_manifests", "xmp_write", "serialize_thumbnails"] }
+ext-php-rs = "0.17"
+c2pa_sdk = { package = "c2pa", version = "0.92.7", features = [
+    "file_io",
+    "add_thumbnails",
+    "fetch_remote_manifests",
+] }
 serde = { version = "1.0", features = ["derive"] }
-serde_derive = "1.0"
 serde_json = "1.0"
 
 [profile.release]
